@@ -193,11 +193,11 @@ Todos estão **implementados** na versão congelada de 26/11 (`c1ef4f8`); RF06 �
 | RN02 | Cada plano tem uma habilidade principal e um pedido identificável |
 | RN03 | Plano gerado é imutável; nova geração cria nova versão com sua trilha técnica |
 | RN04 | A soma dos minutos das etapas é igual à duração da aula, em inteiros positivos |
-| RN05 | Os recursos do plano são cópia exata dos informados; o prompt proíbe citar outros materiais; habilidade que exige programação (EF08CO01, EF08CO02) sem computador nos recursos, ou em aula teórica, gera alerta antes de gerar e recomendação ao professor junto do plano entregue; nenhum dos dois bloqueia a geração |
+| RN05 | Os recursos do plano são cópia exata dos informados; o prompt proíbe citar outros materiais (o alerta de habilidade que exige programação está no RF08) |
 | RN06 | A fonte curricular oficial não pode ser reescrita; referências adicionais só se verificáveis |
 | RN07 | Instruções do usuário não sobrescrevem as invariantes de BNCC, estrutura e contrato |
 | RN08 | Validação determinística, parecer da IA Juiz e aprovação são independentes; só o professor aprova |
-| RN09 | Avaliação da aprendizagem (conteúdo do plano) ≠ parecer automático ≠ aprovação do professor |
+| RN09 | A avaliação da aprendizagem, seção do plano, não se confunde com a avaliação feita pela IA Juiz |
 | RN10 | O parecer da IA Juiz não comprova qualidade ou eficácia pedagógica |
 | RN11 | Parecer não favorável dispara até N regenerações completas (padrão 1), informadas pelas críticas do parecer; a 1ª geração não recebe críticas |
 | RN12 | Sem parecer favorável, entrega-se a versão com menos falhas graves (empate: a mais recente), com aviso |
@@ -244,3 +244,4 @@ calibração da política; estudo com professores ou estudantes.
 | v2.2 final | 23/11/2026 | Conforme implementado: Juiz automático com regeneração, extração de tema, alerta de recursos, limites de uso; IDs renumerados |
 | v2.3 | 25/11/2026 | Regeneração informada pelas críticas da IA Juiz (PoC 10) e verificação de acentuação; RN16 e RN17; conferida contra `fix/auditoria-25-11-c1-c4-c5-c9` (base `main` `4558b4a`); casos de uso com um único ator |
 | **v2.4** | 26/11/2026 | **Congelamento em 26/11, commit `c1ef4f8`** (tag `tcc-congelado-26-11`). PoC 11: acentuação em campos curtos e recomendação ao professor (aula teórica; quadro junto do plano); ajuste de 26/11: `deteccao-acentuacao-1.2` (campo misto), "sem parecer favorável" no lugar de "não aprovada pelo Juiz", selo "Versão de demonstração" removido do cabeçalho. RF08, RF09, RF13, RN05, RNF03, RNF09 reescritos; nenhum ID novo |
+| v2.4.1 | 30/11/2026 | Só texto, para coincidir com o Cap. 4: RN05 sem o alerta (já descrito no RF08) e RN09 sem a sobreposição com a RN08. Código inalterado (tag `tcc-congelado-26-11`) |
