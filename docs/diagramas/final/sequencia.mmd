@@ -22,10 +22,10 @@ sequenceDiagram
     SV->>ORQ: Gerar plano
     loop 6 chamadas encadeadas
         ORQ->>ESP: Próxima etapa com as saídas anteriores
-        ESP-->>ORQ: Saída JSON validada
+        ESP-->>ORQ: Saída JSON verificada
     end
-    ORQ->>ORQ: Integrar 11 seções e validar contrato
-    ORQ-->>SV: Plano válido (rascunho)
+    ORQ->>ORQ: Integrar 11 seções e verificar contrato
+    ORQ-->>SV: Plano verificado (rascunho)
     SV->>J: Avaliar plano (rubrica de 6 critérios)
     J-->>SV: Parecer e decisão da política
     opt Parecer não favorável (até 1 vez)
