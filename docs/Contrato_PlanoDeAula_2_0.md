@@ -1,6 +1,6 @@
 # Contrato PlanoDeAula 2.0
 
-Versão operacional: `plano-aula-2.0`. Revisão: 16/11/2026. Fecha a estrutura e os vínculos mecânicos das 11 seções previstas na especificação v2.1-R2. Uma geração real completa foi registrada no protótipo e revalidada offline; a validação pedagógica permanece pendente. Veja a [evidência completa](Prototipo_Local_2026-11-16.md).
+Versão operacional: `plano-aula-2.0`. Revisão: 16/11/2026. Fecha a estrutura e os vínculos mecânicos das 11 seções previstas na especificação v2.1-R2. Uma geração real completa foi registrada no protótipo e revalidada offline; a validação pedagógica permanece pendente. Veja a [evidência completa](historico/Prototipo_Local_2026-11-16.md).
 
 O schema executável está em [plano_v2.schema.json](../aula-ia-backend/contratos/plano_v2.schema.json), com definições de cada chamada e do plano. O validador [plano_v2.py](../aula-ia-backend/contratos/plano_v2.py) implementa seu subconjunto e acrescenta invariantes entre seções. Não é um interpretador geral de JSON Schema. A [fixture sintética](../aula-ia-backend/tests/dados/plano_v2/fixture_ordenacao.json) contém entrada, seis saídas e plano esperado; não veio da API.
 
@@ -86,7 +86,7 @@ python inspecionar_gemini.py "local/teste_gemini/NOME_DO_ARQUIVO.json"
 
 O inspetor diferencia simulação pelo modo declarado, informa chamadas/consumo conhecido, revalida conteúdos e compara o plano com a recomposição das etapas. Falta de `usageMetadata` não é zero consumo. O arquivo é editável: inspeção não autentica sua origem. Versão desconhecida é recusada.
 
-O registro real `20261116-104248-7f7fbf52.json` confirmou objetivos, avaliação preliminar e metodologia, mas a API recusou a sequência por complexidade do schema. A correção envia apenas restrições estruturais à API e mantém os limites/formatos como descrições e validações locais. Consulte a [análise inicial](Execucao_Gemini_2026-11-16.md) e a [geração completa posterior](Prototipo_Local_2026-11-16.md), que também recuperou dois erros 503.
+O registro real `20261116-104248-7f7fbf52.json` confirmou objetivos, avaliação preliminar e metodologia, mas a API recusou a sequência por complexidade do schema. A correção envia apenas restrições estruturais à API e mantém os limites/formatos como descrições e validações locais. Consulte a [análise inicial](historico/Execucao_Gemini_2026-11-16.md) e a [geração completa posterior](historico/Prototipo_Local_2026-11-16.md), que também recuperou dois erros 503.
 
 ## Evidências e limites
 

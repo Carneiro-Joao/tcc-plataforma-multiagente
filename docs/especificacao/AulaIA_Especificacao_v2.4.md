@@ -2,13 +2,13 @@
 
 **Data:** 26/11/2026 · **Situação:** **versão congelada** (decisão do João, 26/11): descreve o código do commit `c1ef4f8`
 (branch `fix/acento-misto-e-textos-interface`), usado na execução do caso-base de 26/11 (pedido `3bf9f2c6`); levada à `main` com a
-tag `tcc-congelado-26-11`. Pendente de ratificação do orientador. Auditoria item a item: `docs/Auditoria_Documentacao_e_Codigo_25-11.md`.
-**Base:** Especificação v2.3 (25/11/2026; mantida como histórico em [`AulaIA_Especificacao_v2.3.md`](AulaIA_Especificacao_v2.3.md)),
-que revisou a v2.2 (23/11/2026, [`AulaIA_Especificacao_v2.2_final.md`](AulaIA_Especificacao_v2.2_final.md)) e a v2.1-R2 (10/11/2026).
-Mudanças desde a v2.3: PoC 11 (`docs/PoC11_Acento_Curto_e_Recomendacao.md`) e ajuste de 26/11 (commit `c1ef4f8`).
+tag `tcc-congelado-26-11`. Pendente de ratificação do orientador. Auditoria item a item: `docs/historico/Auditoria_Documentacao_e_Codigo_25-11.md`.
+**Base:** Especificação v2.3 (25/11/2026; mantida como histórico em [`AulaIA_Especificacao_v2.3.md`](../historico/especificacao/AulaIA_Especificacao_v2.3.md)),
+que revisou a v2.2 (23/11/2026, [`AulaIA_Especificacao_v2.2_final.md`](../historico/especificacao/AulaIA_Especificacao_v2.2_final.md)) e a v2.1-R2 (10/11/2026).
+Mudanças desde a v2.3: PoC 11 (`docs/historico/PoC11_Acento_Curto_e_Recomendacao.md`) e ajuste de 26/11 (commit `c1ef4f8`).
 **Regra desta versão:** descreve **o que foi implementado**. O que estava na R2 e não foi feito está em §12 (trabalhos futuros).
 Os identificadores foram **renumerados**; a correspondência com a R2 está em
-[`Correspondencia_IDs_v2.1R2_v2.3.md`](Correspondencia_IDs_v2.1R2_v2.3.md) (vale também para a v2.4: nenhum ID foi criado, removido ou
+[`Correspondencia_IDs_v2.1R2_v2.3.md`](../historico/especificacao/Correspondencia_IDs_v2.1R2_v2.3.md) (vale também para a v2.4: nenhum ID foi criado, removido ou
 renumerado da v2.3 para a v2.4). Diagramas: [`../diagramas/diagramas-finais.md`](../diagramas/diagramas-finais.md).
 
 ## 1. Objeto, problema e objetivos
@@ -37,7 +37,7 @@ capítulo de experimento com participantes).
 
 ## 2. Metodologia e evidências
 
-Desenvolvimento incremental com provas de conceito (PoC 01 a PoC 11), cada uma registrada em `docs/` e no `docs/diario_de_bordo.md`.
+Desenvolvimento incremental com provas de conceito (PoC 01 a PoC 11), cada uma registrada em `docs/` e no `docs/historico/diario_de_bordo.md`.
 PoC é instrumento de engenharia, não estudo experimental com participantes. Evidências: histórico Git, testes automatizados (545 Python:
 544 passam e 1 é ignorado — `test_fluxo.TestRankingOriginal.test_modelo_e_embeddings_anexados`, que só roda com `TESTAR_HIBRIDO=1`
 porque carrega o modelo da busca híbrida opcional —, também com `python -S`; 3 roteiros de interface), teste de mutação manual

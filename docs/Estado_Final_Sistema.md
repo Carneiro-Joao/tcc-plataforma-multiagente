@@ -4,15 +4,15 @@ Inventário técnico para a escrita do TCC. Só fatos verificáveis; cada númer
 usado na execução do caso-base de 26/11 (pedido `3bf9f2c6`, `experimentos/geracao/caso_base_26-11/`). Congelamento decidido pelo João
 em 26/11; o de 19/11 tinha sido reaberto em 25/11 para as PoCs 10 e 11.
 **25/11/2026 (PoC 10, autorizada pelo João):** a regeneração passou a usar as críticas do Juiz e a geração ganhou verificação de
-acentuação. O que mudou e a lista de ajustes no texto: `docs/PoC10_Regeneracao_Informada_e_Acentuacao.md`.
+acentuação. O que mudou e a lista de ajustes no texto: `docs/historico/PoC10_Regeneracao_Informada_e_Acentuacao.md`.
 **25/11/2026 (PoC 11):** acento verificado também em campos
 curtos (títulos) e recomendação ao professor junto do plano quando a habilidade pede programação sem computador ou em aula teórica.
-Lista de ajustes no texto: `docs/PoC11_Acento_Curto_e_Recomendacao.md` §6.
+Lista de ajustes no texto: `docs/historico/PoC11_Acento_Curto_e_Recomendacao.md` §6.
 **26/11/2026 (ajuste antes do congelamento, `c1ef4f8`):** `deteccao-acentuacao-1.2` (campo misto: palavra inequívoca sem acento num campo
 que tem outros acentos), texto "Nª versão sem parecer favorável" no lugar de "não aprovada pelo Juiz", selo "Versão de demonstração"
 removido do cabeçalho.
 Requisitos, regras e diagramas finais: `docs/especificacao/AulaIA_Especificacao_v2.4.md` (v2.3 e v2.2 são histórico) e `docs/diagramas/diagramas-finais.md`.
-Auditoria de 25/11 (documentação × código): `docs/Auditoria_Documentacao_e_Codigo_25-11.md`.
+Auditoria de 25/11 (documentação × código): `docs/historico/Auditoria_Documentacao_e_Codigo_25-11.md`.
 
 ## 1. Instalar e rodar (Windows)
 Requisitos: Python 3.12 ou superior (testado em 3.14.0) — o backend usa **somente a biblioteca padrão** (`aula-ia-backend/requirements.txt`
@@ -72,7 +72,7 @@ Opções do app (`aula-ia-backend/app.py`): `--gerador demonstracao|ia`, `--mode
    falhas graves, com aviso. Falha técnica do Juiz → entrega com "avaliação indisponível".
 6. Professor vê o parecer ("Avaliação automática e provisória; a decisão final é do professor."), aprova e baixa o PDF, ou gera novamente
    (novo pedido, do zero, sem as críticas do pedido anterior).
-Detalhes e testes: `docs/PoC08_Juiz_Integrado.md`.
+Detalhes e testes: `docs/historico/PoC08_Juiz_Integrado.md`.
 
 ## 4. Versões vigentes
 | Item | Valor | Fonte |
@@ -98,10 +98,10 @@ Detalhes e testes: `docs/PoC08_Juiz_Integrado.md`.
 | Habilidades no catálogo | 11 (EF08CO01–EF08CO11) | `aula-ia-backend/data/bncc_8ano.json` |
 | Especialistas | 5 (6 chamadas; a avaliação tem duas passagens) + integrador em Python | `geracao_v2.py`, `contratos/plano_v2.py` (`ETAPAS`) |
 | Seções do plano | 11 | `contratos/plano_v2.py`, `docs/Contrato_PlanoDeAula_2_0.md` |
-| Mutação manual (PoC 08) | 46 + 11 mutantes, 0 sobreviventes | `docs/diario_de_bordo.md` (entrada de 19/11) |
-| Mutação manual (PoC 10) | 22 mutantes, 0 sobreviventes (1 sobrevivente na 1ª rodada, morto com 2 testes novos) | `docs/PoC10_Regeneracao_Informada_e_Acentuacao.md` §7 |
-| Mutação manual (PoC 11) | 17 mutantes (12 backend, 5 front), 0 sobreviventes | `docs/PoC11_Acento_Curto_e_Recomendacao.md` §5 |
-| Mutação manual (código congelado `c1ef4f8`) | 15 mutantes no backend (os 12 da PoC 11 + 3 do campo misto) e 6 no front (os 5 da PoC 11 + 1 do texto "sem parecer favorável"), 0 sobreviventes | `docs/diario_de_bordo.md` (entrada de 26/11) |
+| Mutação manual (PoC 08) | 46 + 11 mutantes, 0 sobreviventes | `docs/historico/diario_de_bordo.md` (entrada de 19/11) |
+| Mutação manual (PoC 10) | 22 mutantes, 0 sobreviventes (1 sobrevivente na 1ª rodada, morto com 2 testes novos) | `docs/historico/PoC10_Regeneracao_Informada_e_Acentuacao.md` §7 |
+| Mutação manual (PoC 11) | 17 mutantes (12 backend, 5 front), 0 sobreviventes | `docs/historico/PoC11_Acento_Curto_e_Recomendacao.md` §5 |
+| Mutação manual (código congelado `c1ef4f8`) | 15 mutantes no backend (os 12 da PoC 11 + 3 do campo misto) e 6 no front (os 5 da PoC 11 + 1 do texto "sem parecer favorável"), 0 sobreviventes | `docs/historico/diario_de_bordo.md` (entrada de 26/11) |
 
 ## 6. Experimentos e resultados (onde estão)
 | O quê | Onde |
@@ -111,12 +111,12 @@ Detalhes e testes: `docs/PoC08_Juiz_Integrado.md`.
 | Resultados brutos do Juiz (todas as chamadas) | `aula-ia-backend/local/ensaios_juiz/` (commitado com `git add -f`) |
 | Análises das séries | `experimentos/juiz/resultados/` |
 | Protocolo e lote da geração 2.3; planos 2.3 | `docs/PoC07B_Prompt_2_3.md`, `experimentos/geracao/poc07b_entradas.json`, `experimentos/geracao/poc07b_planos_2_3/` |
-| Comparação 2.2 × 2.3 | `docs/PoC07D_Resultado_Lote_2_3.md` |
-| Juiz integrado: pareceres dos 5 planos 2.3 e pedidos reais | `docs/PoC08_Juiz_Integrado.md` |
-| Sondagem regeneração cega × informada (pré-registrada) | `docs/PoC09_Sondagem_Regeneracao_Informada.md`, `docs/PoC09_Resultado_Sondagem.md`, `experimentos/geracao/poc09_sondagem_c/` |
+| Comparação 2.2 × 2.3 | `docs/historico/PoC07D_Resultado_Lote_2_3.md` |
+| Juiz integrado: pareceres dos 5 planos 2.3 e pedidos reais | `docs/historico/PoC08_Juiz_Integrado.md` |
+| Sondagem regeneração cega × informada (pré-registrada) | `docs/PoC09_Sondagem_Regeneracao_Informada.md`, `docs/historico/PoC09_Resultado_Sondagem.md`, `experimentos/geracao/poc09_sondagem_c/` |
 | Parecer usado no modo demonstração | `experimentos/juiz/demonstracao/parecer_controle_v13.json` |
-| Ferramenta de adjudicação humana | `aula-ia-backend/adjudicacao.py`, `docs/Guia_Adjudicacao_Humana.md` (fases ainda não realizadas) |
-| Histórico de decisões e trabalho | `docs/diario_de_bordo.md`, `CLAUDE.md` |
+| Ferramenta de adjudicação humana | `aula-ia-backend/adjudicacao.py`, `docs/historico/Guia_Adjudicacao_Humana.md` (fases ainda não realizadas) |
+| Histórico de decisões e trabalho | `docs/historico/diario_de_bordo.md` |
 
 ## 7. Limites conhecidos
 - Evidência com LLM é provisória: amostras pequenas (n = 5 por versão de prompt), um modelo por papel, temperatura 0 não garante
@@ -127,8 +127,8 @@ Detalhes e testes: `docs/PoC08_Juiz_Integrado.md`.
   a regra 1.2 rodou com chamadas reais no caso-base de 26/11 (3 reescritas aceitas, registradas com `deteccao-acentuacao-1.2`); a
   recomendação ao professor foi conferida na interface só em modo demonstração (não conferida em execução real); PoC 10 verificada com chamadas reais em um único
   pedido (25/11: 3 reescritas aceitas; regeneração informada resolveu a crítica, mas o Juiz levantou outra — 1 grave → 1 grave).
-- Timeout de 90 s por chamada ao Gemini: em 19/11, 4 de 8 gerações terminaram em timeout (`docs/PoC08_Juiz_Integrado.md`).
-- Só o 8º ano; busca lexical por padrão; tema por regras (falso positivo conhecido: "lista de compras" → "Lista", `docs/PoC06_Tema_Curto.md`).
+- Timeout de 90 s por chamada ao Gemini: em 19/11, 4 de 8 gerações terminaram em timeout (`docs/historico/PoC08_Juiz_Integrado.md`).
+- Só o 8º ano; busca lexical por padrão; tema por regras (falso positivo conhecido: "lista de compras" → "Lista", `docs/historico/PoC06_Tema_Curto.md`).
 - Gerador de demonstração é por regras e não representa a qualidade do Gemini. Com `--juiz demonstracao` (parecer gravado de outro
   plano), a regeneração é sempre cega e o histórico registra o motivo (auditoria C5).
 - A reescrita de acentuação é heurística na detecção; só é aceita se o contrato continuar válido, IDs, números, vínculos e estrutura

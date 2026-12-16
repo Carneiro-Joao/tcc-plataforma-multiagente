@@ -13,7 +13,7 @@ from casos_juiz import carregar_caso
 from exportar_planos import _slug, exportar_todos, listar_geracoes, main
 
 # Chaves FALSAS montadas em tempo de execução: o arquivo não contém o padrão literal de uma chave, que dispararia scanners de
-# segredo e a busca com findstr da regra 5 do CLAUDE.md (auditoria de 25/11, C6).
+# segredo e a busca com findstr da auditoria de 25/11 (C6).
 CHAVE_GEMINI_FALSA = "AIza" + "SyA1234567890abcdefghijklmnopqrstuv"
 CHAVE_GROQ_FALSA = "gsk" + "_abcdefghij1234567890"
 

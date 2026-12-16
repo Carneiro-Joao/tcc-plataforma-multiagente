@@ -1,7 +1,8 @@
 # AulaIA
 
-Plataforma web local que gera **planos de aula de Computação do 8º ano**, alinhados à BNCC, com agentes de IA. TCC de João Victor
-(Computação).
+Plataforma web local que gera **planos de aula de Computação do 8º ano**, alinhados à BNCC, com agentes de IA. Trabalho de
+conclusão de curso de João Victor de Oliveira Carneiro (Ciência da Computação, UFMA, 2026), orientado pelo Prof. Dr. Carlos de
+Salles Soares Neto: *AulaIA: agentes de Inteligência Artificial para a elaboração de planos de aula de Computação alinhados à BNCC*.
 
 O professor informa o contexto da aula e confirma uma habilidade da BNCC. Cinco agentes especialistas (Gemini) escrevem o plano em
 seis chamadas encadeadas, e um integrador e um validador determinísticos conferem a estrutura. Depois, uma **IA Juiz** (Groq) avalia
@@ -17,10 +18,8 @@ críticas do Juiz**. A decisão final é sempre do professor: ele aprova e baixa
 | Números, versões, limites e como rodar em detalhe | [`docs/Estado_Final_Sistema.md`](docs/Estado_Final_Sistema.md) |
 | Diagramas e figuras | [`docs/diagramas/diagramas-finais.md`](docs/diagramas/diagramas-finais.md) |
 | Formato do plano (11 seções) | [`docs/Contrato_PlanoDeAula_2_0.md`](docs/Contrato_PlanoDeAula_2_0.md) |
-| IA Juiz: rubrica, contrato e integração | [`docs/Rubrica_e_Contrato_IA_Juiz.md`](docs/Rubrica_e_Contrato_IA_Juiz.md), [`docs/PoC08_Juiz_Integrado.md`](docs/PoC08_Juiz_Integrado.md) |
-| Regeneração informada e acentuação | [`docs/PoC10_Regeneracao_Informada_e_Acentuacao.md`](docs/PoC10_Regeneracao_Informada_e_Acentuacao.md) |
-| Última revisão da documentação × sistema | [`docs/Revisao_Geral_25-11_noite.md`](docs/Revisao_Geral_25-11_noite.md) |
-| Registro do trabalho dia a dia | [`docs/diario_de_bordo.md`](docs/diario_de_bordo.md) |
+| IA Juiz: rubrica, contrato e integração | [`docs/Rubrica_e_Contrato_IA_Juiz.md`](docs/Rubrica_e_Contrato_IA_Juiz.md) |
+| Registros das provas de conceito e versões anteriores dos documentos | [`docs/historico/`](docs/historico/) |
 
 ## Estrutura
 
@@ -29,10 +28,10 @@ críticas do Juiz**. A decisão final é sempre do professor: ele aprova e baixa
 | `aula-ia-backend/` | Servidor, serviço, agentes, Juiz, validador e testes. Python 3.12+ **só com a biblioteca padrão**; banco SQLite |
 | `aula-ia-backend/contratos/` | Contratos versionados: PlanoDeAula 2.0, ParecerJuiz 1.0, rubrica e política do Juiz |
 | `aula-ia-backend/legado/` | Scripts das sondagens OpenAI/OpenRouter da PoC 03, fora do fluxo |
-| `aula-ia-backend/local/` | Bancos, relatórios e resultados brutos (**ignorado pelo Git**) |
+| `aula-ia-backend/local/` | Bancos, relatórios e resultados brutos gerados na máquina (**ignorado pelo Git**) |
 | `aula-ia/` | Interface em React + Vite. A versão compilada (`dist/`) está versionada: não precisa de Node para usar |
 | `experimentos/` | Casos congelados, variantes, protocolos pré-registrados e dados brutos dos ensaios |
-| `docs/` | Especificação, diagramas, registros das PoCs; `docs/historico/` guarda documentos substituídos |
+| `docs/` | Especificação final, contratos, rubrica do Juiz, estado final e diagramas; `docs/historico/` guarda os registros das provas de conceito e as versões anteriores |
 
 ## Chaves de API
 

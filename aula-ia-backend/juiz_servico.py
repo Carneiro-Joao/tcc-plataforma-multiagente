@@ -22,7 +22,7 @@ REPAROS = 1
 # (HTTP 429 em 19/11/2026, 13:18). No app, espera-se antes do reparo; prompt, modelo, rubrica e reparos não mudam.
 PAUSA_ANTES_DO_REPARO_S = 60
 # Intervalo mínimo entre o INÍCIO de duas chamadas reais ao Groq neste processo (pedidos seguidos ou a avaliação da
-# regeneração, ~40 s depois da 1ª); depois de HTTP 413, intervalo maior. Mesmos valores da regra 2 do CLAUDE.md.
+# regeneração, ~40 s depois da 1ª); depois de HTTP 413, intervalo maior. Valores do RNF04 (docs/especificacao/AulaIA_Especificacao_v2.4.md).
 INTERVALO_MINIMO_S = 75
 INTERVALO_APOS_413_S = 120
 PARAMETROS_EXPERIMENTOS = dict(timeout=90, temperature=0, max_completion_tokens=8192, reasoning_effort="medium", seed=42,
