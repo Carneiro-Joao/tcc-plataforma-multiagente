@@ -2,7 +2,7 @@
 
 **Data:** 26/11/2026 · **Situação:** **versão congelada** (decisão do João, 26/11): descreve o código do commit `c1ef4f8`
 (branch `fix/acento-misto-e-textos-interface`), usado na execução do caso-base de 26/11 (pedido `3bf9f2c6`); levada à `main` com a
-tag `tcc-congelado-26-11`. Pendente de ratificação do orientador. Auditoria item a item: `docs/historico/Auditoria_Documentacao_e_Codigo_25-11.md`.
+tag `tcc-congelado-26-11`. Aprovada pelo orientador. Auditoria item a item: `docs/historico/Auditoria_Documentacao_e_Codigo_25-11.md`.
 **Base:** Especificação v2.3 (25/11/2026; mantida como histórico em [`AulaIA_Especificacao_v2.3.md`](../historico/especificacao/AulaIA_Especificacao_v2.3.md)),
 que revisou a v2.2 (23/11/2026, [`AulaIA_Especificacao_v2.2_final.md`](../historico/especificacao/AulaIA_Especificacao_v2.2_final.md)) e a v2.1-R2 (10/11/2026).
 Mudanças desde a v2.3: PoC 11 (`docs/historico/PoC11_Acento_Curto_e_Recomendacao.md`) e ajuste de 26/11 (commit `c1ef4f8`).

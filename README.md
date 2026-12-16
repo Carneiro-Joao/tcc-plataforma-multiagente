@@ -140,8 +140,8 @@ Fora do fluxo do site, na pasta `aula-ia-backend`. Nenhuma faz chamada real sem 
 ## Histórico
 
 O README anterior, com o registro dos incrementos de 13 a 17/11 (primeira execução real com Gemini, simplificação do esquema para a
-API, adaptador Groq), está em [`docs/historico/README_ate_2026-11-25.md`](docs/historico/README_ate_2026-11-25.md). Cada PoC tem o seu
-registro em `docs/PoC*.md`.
+API, adaptador Groq), está em [`docs/historico/README_ate_2026-11-25.md`](docs/historico/README_ate_2026-11-25.md). Os registros de cada PoC
+estão em [`docs/historico/`](docs/historico/).
 
 ## Referências oficiais consultadas
 
@@ -150,3 +150,9 @@ registro em `docs/PoC*.md`.
 - [Limites por projeto](https://ai.google.dev/gemini-api/docs/rate-limits)
 - [Estratégia de nova tentativa em falhas transitórias](https://ai.google.dev/gemini-api/docs/troubleshooting#retry-strategy)
 - [Simplificação de esquemas na saída estruturada](https://ai.google.dev/gemini-api/docs/structured-output#simplifying-complex-schemas)
+
+## Licença
+
+Código disponível sob a licença MIT (ver [`LICENSE`](LICENSE)). Ao reutilizar, cite o trabalho: CARNEIRO, João Victor de
+Oliveira. *AulaIA: agentes de Inteligência Artificial para a elaboração de planos de aula de Computação alinhados à BNCC*.
+Trabalho de Conclusão de Curso (Ciência da Computação), Universidade Federal do Maranhão, 2026.
