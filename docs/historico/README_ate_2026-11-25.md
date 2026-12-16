@@ -10,12 +10,12 @@ Plataforma local para planejar aulas de Computação do **8º ano**, com seleç�
 > tema e busca a habilidade → o professor confirma → 5 especialistas (Gemini, 6 chamadas) geram o plano, com uma reescrita de saída
 > escrita sem acentuação → integrador e validador → a IA Juiz (Groq) avalia → parecer não favorável regenera o plano inteiro uma vez,
 > **informado pelas críticas do Juiz** → o professor recebe o plano com o parecer, aprova e baixa o PDF ou gera novamente (do zero).
-> Requisitos e regras: [`docs/especificacao/AulaIA_Especificacao_v2.3.md`](docs/especificacao/AulaIA_Especificacao_v2.3.md);
-> números, versões e como rodar: [`docs/Estado_Final_Sistema.md`](docs/Estado_Final_Sistema.md); diagramas:
-> [`docs/diagramas/diagramas-finais.md`](docs/diagramas/diagramas-finais.md). As seções abaixo que citam datas de 16–17/11 são
+> Requisitos e regras: [`docs/especificacao/AulaIA_Especificacao_v2.3.md`](especificacao/AulaIA_Especificacao_v2.3.md);
+> números, versões e como rodar: [`docs/Estado_Final_Sistema.md`](../Estado_Final_Sistema.md); diagramas:
+> [`docs/diagramas/diagramas-finais.md`](../diagramas/diagramas-finais.md). As seções abaixo que citam datas de 16–17/11 são
 > registro histórico dos incrementos. O modo de IA agora usa a **API nativa do Gemini**. Os testes descartáveis anteriores com OpenAI/OpenRouter deixam de ser o caminho de execução.
 
-Esta entrega incorpora o **PlanoDeAula 2.0 com 11 seções**, avaliação em duas passagens e vínculos entre objetivos, etapas e evidências. Uma execução real no protótipo concluiu as seis etapas e a integração, com recuperação de dois HTTP 503. Consulte a [evidência da geração real](docs/Prototipo_Local_2026-11-16.md), o [contrato](docs/Contrato_PlanoDeAula_2_0.md) e o [alinhamento com a R2](docs/Alinhamento_PoC04A.md). A branch `feat/poc05-juiz-contrato` acrescenta a base da **IA Juiz**, verificada offline: rubrica, parecer estruturado e política de decisão. A conexão ao site e a execução dos ciclos de correção ainda estão pendentes; veja a [revisão de compatibilidade de 17/11/2026](docs/Revisao_PoC05_2026-11-17.md).
+Esta entrega incorpora o **PlanoDeAula 2.0 com 11 seções**, avaliação em duas passagens e vínculos entre objetivos, etapas e evidências. Uma execução real no protótipo concluiu as seis etapas e a integração, com recuperação de dois HTTP 503. Consulte a [evidência da geração real](Prototipo_Local_2026-11-16.md), o [contrato](../Contrato_PlanoDeAula_2_0.md) e o [alinhamento com a R2](Alinhamento_PoC04A.md). A branch `feat/poc05-juiz-contrato` acrescenta a base da **IA Juiz**, verificada offline: rubrica, parecer estruturado e política de decisão. A conexão ao site e a execução dos ciclos de correção ainda estão pendentes; veja a [revisão de compatibilidade de 17/11/2026](Revisao_PoC05_2026-11-17.md).
 
 A geração mantém a habilidade, o tema, o ano, o tipo, os recursos e a duração confirmados. Cada especialista é validado antes do próximo. A integração não usa LLM: isso evita a conversão de `metodologia` de texto para objeto observada no teste anterior.
 
@@ -121,8 +121,8 @@ python app.py --modo lexical --gerador ia --ipv4 --juiz groq --ciclos-juiz 1 --r
 
 Sem versão favorável, o professor recebe a versão com menos falhas graves, com aviso. Falha técnica do Juiz entrega o plano com
 "avaliação indisponível" e nunca conta como parecer. O Juiz não vê as críticas nem a versão anterior. O parecer é consultivo: só o
-professor aprova. Detalhes: [`docs/PoC08_Juiz_Integrado.md`](docs/PoC08_Juiz_Integrado.md) e
-[`docs/PoC10_Regeneracao_Informada_e_Acentuacao.md`](docs/PoC10_Regeneracao_Informada_e_Acentuacao.md).
+professor aprova. Detalhes: [`docs/PoC08_Juiz_Integrado.md`](PoC08_Juiz_Integrado.md) e
+[`docs/PoC10_Regeneracao_Informada_e_Acentuacao.md`](PoC10_Regeneracao_Informada_e_Acentuacao.md).
 
 Para demonstrar sem chave e sem rede:
 
@@ -160,7 +160,7 @@ Há no máximo um reparo por especialista na mesma execução, mantendo as depen
 
 O contrato operacional é `plano-aula-2.0`. Todos os objetivos, etapas, evidências e instrumentos têm identificadores; o validador verifica cobertura e referências. A fonte curricular inclui versão e hash do catálogo JSON, não do PDF. Planos antigos continuam legíveis sem conversão; para reproduzir a sondagem antiga, use `--contrato v0.1`. Consultas antigas sem metadados de versão exigem nova consulta antes de gerar 2.0.
 
-A **IA Juiz** (`juiz.py`, `juiz_servico.py`, `groq_juiz.py`) usa a [rubrica preliminar e o contrato ParecerJuiz 1.0](docs/Rubrica_e_Contrato_IA_Juiz.md). Antes de chamar o agente, valida o plano 2.0, o contexto confirmado e a política. O parecer indica `aguardando_decisao`, `em_correcao` ou `revisao_necessaria`; ele nunca aprova o plano. Desde a PoC 08 o Juiz é uma etapa automática do pedido, com pareceres gravados na tabela `pareceres` do SQLite e exibidos na interface (ver "IA Juiz e regeneração" acima). Os testes offline não demonstram qualidade pedagógica nem eficácia de um Juiz real.
+A **IA Juiz** (`juiz.py`, `juiz_servico.py`, `groq_juiz.py`) usa a [rubrica preliminar e o contrato ParecerJuiz 1.0](../Rubrica_e_Contrato_IA_Juiz.md). Antes de chamar o agente, valida o plano 2.0, o contexto confirmado e a política. O parecer indica `aguardando_decisao`, `em_correcao` ou `revisao_necessaria`; ele nunca aprova o plano. Desde a PoC 08 o Juiz é uma etapa automática do pedido, com pareceres gravados na tabela `pareceres` do SQLite e exibidos na interface (ver "IA Juiz e regeneração" acima). Os testes offline não demonstram qualidade pedagógica nem eficácia de um Juiz real.
 
 ### Histórico: Juiz isolado e ensaios (PoC 05)
 
@@ -183,7 +183,7 @@ python ensaio_juiz.py avaliar --caso ../experimentos/juiz/casos/ordenacao_real_9
 python -S -m unittest discover -s tests -p '*juiz*.py' -q
 ```
 
-Resultado: **88 testes do juiz/ensaio aprovados**, sendo 34 novos. Regressão sem os quatro testes HTTP local: **198 aprovados e 1 opcional ignorado**. Os testes HTTP local foram bloqueados pelas permissões de sockets deste ambiente. Veja o [roteiro completo, proveniência e limitações da PoC 05B](docs/PoC05B_Groq.md), incluindo configuração oculta da chave. A integração dos ciclos de correção com o site continua para o próximo incremento.
+Resultado: **88 testes do juiz/ensaio aprovados**, sendo 34 novos. Regressão sem os quatro testes HTTP local: **198 aprovados e 1 opcional ignorado**. Os testes HTTP local foram bloqueados pelas permissões de sockets deste ambiente. Veja o [roteiro completo, proveniência e limitações da PoC 05B](PoC05B_Groq.md), incluindo configuração oculta da chave. A integração dos ciclos de correção com o site continua para o próximo incremento.
 
 Um registro já salvo pode ser inspecionado sem chave e sem novas chamadas:
 
@@ -206,7 +206,7 @@ Fora do fluxo do site, na pasta `aula-ia-backend` (nenhum faz chamada real sem a
 | `exportar_planos.py` | Exporta os planos reais do SQLite para `local/planos_ia/` (recusa arquivo com credencial) |
 | `teste_gemini.py`, `inspecionar_gemini.py` | Sondagem do Gemini pelo terminal e inspeção de registros salvos |
 | `relatorio_testes.py` | Roda os testes e gera relatório HTML (`--sem-abrir`, `--filtro`) |
-| `legado/` | Scripts das sondagens OpenAI/OpenRouter da PoC 03, já quebrados e fora do fluxo ([`legado/README.md`](aula-ia-backend/legado/README.md)) |
+| `legado/` | Scripts das sondagens OpenAI/OpenRouter da PoC 03, já quebrados e fora do fluxo ([`legado/README.md`](../../aula-ia-backend/legado/README.md)) |
 
 ## 7. Arquivos e validação
 
@@ -240,7 +240,7 @@ Fora do fluxo do site, na pasta `aula-ia-backend` (nenhum faz chamada real sem a
 
 Validação atual (25/11/2026): **532 testes Python (531 passam, 1 ignorado)**, também com `python -S`, e os 3 scripts de interface (`aula-ia/tests/`). O parágrafo a seguir é o registro de 17/11.
 
-Validação em 17/11/2026: **168 testes aprovados e 1 teste opcional ignorado**, também com `python -S`, incluindo os 27 casos estruturais como subtestes, HTTP local, inicializadores, IPv4, recuperação limitada de HTTP 503 e 54 testes do Juiz. O teste de renderização JavaScript confere 11 seções, escape de HTML, planos legados e igualdade entre `public` e `dist`; funciona com quebras de linha Windows ou Unix. Uma geração real anterior, registrada no SQLite local, concluiu o contrato 2.0 em **38,281 s**, com **8 requisições HTTP**, duas recuperações de 503 e **7.831 tokens conhecidos** em seis respostas com uso informado. Essa execução não incluiu IA Juiz. O plano permanece rascunho; a validação mecânica não equivale à aprovação pedagógica. Consulte a [evidência e seus limites](docs/Prototipo_Local_2026-11-16.md).
+Validação em 17/11/2026: **168 testes aprovados e 1 teste opcional ignorado**, também com `python -S`, incluindo os 27 casos estruturais como subtestes, HTTP local, inicializadores, IPv4, recuperação limitada de HTTP 503 e 54 testes do Juiz. O teste de renderização JavaScript confere 11 seções, escape de HTML, planos legados e igualdade entre `public` e `dist`; funciona com quebras de linha Windows ou Unix. Uma geração real anterior, registrada no SQLite local, concluiu o contrato 2.0 em **38,281 s**, com **8 requisições HTTP**, duas recuperações de 503 e **7.831 tokens conhecidos** em seis respostas com uso informado. Essa execução não incluiu IA Juiz. O plano permanece rascunho; a validação mecânica não equivale à aprovação pedagógica. Consulte a [evidência e seus limites](Prototipo_Local_2026-11-16.md).
 
 Os módulos legados `AgenteOpenAI` e os probes que fazem monkeypatch de `geracao.request.urlopen` não integram mais o fluxo atual. Use `teste_gemini.py`. O modo de busca híbrida permanece opcional: instale também `requirements-hibrido.txt`, prepare os arquivos/modelos necessários e execute `--modo hibrido`. A alteração do provedor de geração não muda o catálogo ou o método da busca curricular.
 
